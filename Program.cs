@@ -38,13 +38,15 @@ class Program
             Console.WriteLine("\n===== Student Gradebook App =====");
             Console.WriteLine("1. View All Students");
             Console.WriteLine("2. Search Student");
-            Console.WriteLine("3. Add Grade");
-            Console.WriteLine("4. View Grades");
-            Console.WriteLine("5. View Course Codes");
-            Console.WriteLine("6. Add Student to Assessment Queue");
-            Console.WriteLine("7. Process Assessment Queue");
-            Console.WriteLine("8. View Recent Actions");
-            Console.WriteLine("9. Exit");
+            Console.WriteLine("3. Add Student");
+            Console.WriteLine("4. Remove Student");
+            Console.WriteLine("5. Add Grade");
+            Console.WriteLine("6. View Grades");
+            Console.WriteLine("7. View Course Codes");
+            Console.WriteLine("8. Add Student to Assessment Queue");
+            Console.WriteLine("9. Process Assessment Queue");
+            Console.WriteLine("10. View Recent Actions");
+            Console.WriteLine("11. Exit");
             Console.Write("Select an option: ");
 
             string? choice = Console.ReadLine();
@@ -58,24 +60,30 @@ class Program
                     SearchStudent();
                     break;
                 case "3":
-                    AddGrade();
+                    AddStudent();
                     break;
                 case "4":
-                    ViewGrades();
+                    RemoveStudent();
                     break;
                 case "5":
-                    ViewCourseCodes();
+                    AddGrade(); 
                     break;
                 case "6":
-                    AddToAssessmentQueue();
+                    ViewGrades();
                     break;
                 case "7":
-                    ProcessAssessmentQueue();
+                    ViewCourseCodes(); 
                     break;
                 case "8":
-                    ViewRecentActions();
+                    AddToAssessmentQueue(); 
                     break;
                 case "9":
+                    ProcessAssessmentQueue(); 
+                    break;
+                case "10":
+                    ViewRecentActions(); 
+                    break;
+                case "11":
                     running = false;
                     break;
                 default:
@@ -101,6 +109,44 @@ class Program
         recentActions.Push("Seeded initial student data");
     }
 
+    static void AddStudent()
+    {
+        Console.Write("Enter first name: ");
+        string? firstName = Console.ReadLine()?.Trim() ?? string.Empty;    
+
+        Console.Write("Enter last name: ");
+        string? lastName = Console.ReadLine()?.Trim() ?? string.Empty;
+
+        int nextNumber = students.Count + 1;
+        string? studentId = $"ST{nextNumber:D3}";
+
+        string[] availabeCourses = { "CSD101", "JAV101", "SDET202", "DEVOPS301" };
+        Random random = new Random();
+        string? courseCode = availabeCourses[random.Next(availabeCourses.Length)];
+
+        Student newStudent = new Student(studentId, firstName, lastName, courseCode);
+        students.Add(newStudent);
+        courseCodes.Add(courseCode);
+        recentActions.Push($"Added student {studentId} - {firstName} {lastName}");
+
+        Console.WriteLine($"Student {firstName} {lastName} added with ID {studentId} and course {courseCode}.");
+
+    }
+
+    static void RemoveStudent()
+    {
+        Console.Write("Enter student ID to remove: ");
+        string? id = Console.ReadLine()?.Trim() ?? string.Empty;
+        Student? student = FindStudentById(id);
+        if (student == null)
+        {
+            Console.WriteLine("Student not found.");
+            return;
+        }
+        students.Remove(student);
+        recentActions.Push($"Removed student {student.StudentId} - {student.FullName}");
+        Console.WriteLine($"Student {student.FullName} removed successfully.");
+    }
     static void ViewAllStudents()
     {
         Console.WriteLine("\nStudents:");
