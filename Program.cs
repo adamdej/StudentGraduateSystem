@@ -48,7 +48,8 @@ class Program
             Console.WriteLine("10. Process Assessment Queue");
             Console.WriteLine("11. View Assessment Queue");
             Console.WriteLine("12. View Recent Actions");
-            Console.WriteLine("13. Exit");
+            Console.WriteLine("13. View Top Performing Student");
+            Console.WriteLine("14. Exit");
             Console.Write("Select an option: ");
 
             string? choice = Console.ReadLine();
@@ -92,6 +93,9 @@ class Program
                     ViewRecentActions(); 
                     break;
                 case "13":
+                    ViewTopStudent();
+                    break;
+                case "14":
                     running = false;
                     break;
                 default:
@@ -320,6 +324,25 @@ class Program
         Student student = assessmentQueue.Dequeue();
         recentActions.Push($"Processed assessment for {student.StudentId}");
         Console.WriteLine($"Processing assessment for {student.FullName}");
+    }
+
+    static void ViewTopStudent()
+    {
+        var topStudent = students
+            .Where(s => s.Grades.Count > 0)
+            .Select(s => new
+            {
+                Student = s,
+                AverageGrade = s.Grades.Values.SelectMany(g => g).Average()
+            })
+            .OrderByDescending(s => s.AverageGrade)
+            .FirstOrDefault();
+        if (topStudent == null)
+        {
+            Console.WriteLine("No students with grades found.");
+            return;
+        }
+        Console.WriteLine($"Top Performing Student: {topStudent.Student.FullName} with an average grade of {topStudent.AverageGrade:F2}");
     }
 
     static void ViewRecentActions()
