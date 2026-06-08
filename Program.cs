@@ -37,17 +37,18 @@ class Program
         {
             Console.WriteLine("\n===== Student Gradebook App =====");
             Console.WriteLine("1. View All Students");
-            Console.WriteLine("2. Search Student");
-            Console.WriteLine("3. Add Student");
-            Console.WriteLine("4. Remove Student");
-            Console.WriteLine("5. Add Grade");
-            Console.WriteLine("6. View Grades");
-            Console.WriteLine("7. View Course Codes");
-            Console.WriteLine("8. Add Student to Assessment Queue");
-            Console.WriteLine("9. Process Assessment Queue");
-            Console.WriteLine("10. View Assessment Queue");
-            Console.WriteLine("11. View Recent Actions");
-            Console.WriteLine("12. Exit");
+            Console.WriteLine("2. View Students by Course");
+            Console.WriteLine("3. Search Student");
+            Console.WriteLine("4. Add Student");
+            Console.WriteLine("5. Remove Student");
+            Console.WriteLine("6. Add Grade");
+            Console.WriteLine("7. View Grades");
+            Console.WriteLine("8. View Course Codes");
+            Console.WriteLine("9. Add Student to Assessment Queue");
+            Console.WriteLine("10. Process Assessment Queue");
+            Console.WriteLine("11. View Assessment Queue");
+            Console.WriteLine("12. View Recent Actions");
+            Console.WriteLine("13. Exit");
             Console.Write("Select an option: ");
 
             string? choice = Console.ReadLine();
@@ -58,36 +59,39 @@ class Program
                     ViewAllStudents();
                     break;
                 case "2":
-                    SearchStudent();
+                    ViewStudentsByCourse();
                     break;
                 case "3":
-                    AddStudent();
+                    SearchStudent();
                     break;
                 case "4":
-                    RemoveStudent();
+                    AddStudent();
                     break;
                 case "5":
-                    AddGrade(); 
+                    RemoveStudent();
                     break;
                 case "6":
-                    ViewGrades();
+                    AddGrade(); 
                     break;
                 case "7":
-                    ViewCourseCodes(); 
+                    ViewGrades();
                     break;
                 case "8":
-                    AddToAssessmentQueue(); 
+                    ViewCourseCodes(); 
                     break;
                 case "9":
-                    ProcessAssessmentQueue(); 
+                    AddToAssessmentQueue(); 
                     break;
                 case "10":
-                    ViewAssessmentQueue();
+                    ProcessAssessmentQueue(); 
                     break;
                 case "11":
-                    ViewRecentActions(); 
+                    ViewAssessmentQueue();
                     break;
                 case "12":
+                    ViewRecentActions(); 
+                    break;
+                case "13":
                     running = false;
                     break;
                 default:
@@ -159,7 +163,25 @@ class Program
             Console.WriteLine($"{student.StudentId} - {student.FullName} - {student.CourseCode}");
         }
     }
-
+    static void ViewStudentsByCourse()
+    {
+        Console.Write("Enter course code: ");
+        string? courseCode = Console.ReadLine()?.Trim().ToUpper() ?? string.Empty;
+        var filteredStudents = students.Where(s => s.CourseCode.Equals(courseCode, StringComparison.OrdinalIgnoreCase)).ToList();
+        // CourseCode (capital C) = the property stored on the Student object, defined in the Student class
+        // courseCode (lowercase c) = the local variable holding what the user typed in
+        // s.CourseCode.Equals(courseCode) compares the student's stored course code against the user's input
+        if (filteredStudents.Count == 0)
+        {
+            Console.WriteLine("No students found for this course.");
+            return;
+        }
+        Console.WriteLine($"\nStudents in {courseCode}:");
+        foreach (Student student in filteredStudents)
+        {
+            Console.WriteLine($"{student.StudentId} - {student.FullName}");
+        }
+    }
     static Student? FindStudentById(string? id)
     {
         if (string.IsNullOrWhiteSpace(id))
