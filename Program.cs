@@ -206,6 +206,12 @@ class Program
             Console.WriteLine("Invalid grade.");
             return;
         }
+        
+        if (grade < 0 || grade > 100)
+        {
+            Console.WriteLine("Grade must be between 0 and 100.");
+            return;
+        }
 
         if (!student.Grades.ContainsKey(subject))
         {
