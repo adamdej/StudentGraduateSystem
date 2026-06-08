@@ -45,8 +45,9 @@ class Program
             Console.WriteLine("7. View Course Codes");
             Console.WriteLine("8. Add Student to Assessment Queue");
             Console.WriteLine("9. Process Assessment Queue");
-            Console.WriteLine("10. View Recent Actions");
-            Console.WriteLine("11. Exit");
+            Console.WriteLine("10. View Assessment Queue");
+            Console.WriteLine("11. View Recent Actions");
+            Console.WriteLine("12. Exit");
             Console.Write("Select an option: ");
 
             string? choice = Console.ReadLine();
@@ -81,9 +82,12 @@ class Program
                     ProcessAssessmentQueue(); 
                     break;
                 case "10":
-                    ViewRecentActions(); 
+                    ViewAssessmentQueue();
                     break;
                 case "11":
+                    ViewRecentActions(); 
+                    break;
+                case "12":
                     running = false;
                     break;
                 default:
@@ -238,6 +242,19 @@ class Program
         }
     }
 
+    static void ViewAssessmentQueue()
+    {
+        Console.WriteLine("\nAssessment Queue:");
+        if (assessmentQueue.Count == 0)
+        {
+            Console.WriteLine("No students in the assessment queue.");
+            return;
+        }
+        foreach (Student student in assessmentQueue)
+        {
+            Console.WriteLine($"{student.StudentId} - {student.FullName} - {student.CourseCode}");
+        }
+    }
     static void ViewCourseCodes()
     {
         Console.WriteLine("\nUnique Course Codes:");
