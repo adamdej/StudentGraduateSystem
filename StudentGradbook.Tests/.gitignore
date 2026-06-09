@@ -1,0 +1,12 @@
+# Visual Studio personal settings
+.vs/
+
+# Build output
+bin/
+obj/
+
+# Visual Studio solution user options
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
