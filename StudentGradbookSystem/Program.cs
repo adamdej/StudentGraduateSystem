@@ -1,14 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System;// provides access to basic console input/output and other fundamental classes
+using System.Collections.Generic;// allows us to use List<T>, Dictionary<TKey, TValue>, HashSet<T>, Queue<T>, Stack<T>
+using System.Linq;// provides LINQ extension methods for querying collections
 
-class Student
+public class Student
 {
     public string StudentId { get; set; }
     public string FirstName { get; set; }
     public string LastName { get; set; }
     public string CourseCode { get; set; }
-    public Dictionary<string, List<int>> Grades { get; set; } = new Dictionary<string, List<int>>();
+    public Dictionary<string, List<int>> Grades { get; set; } = new Dictionary<string, List<int>>();// key = subject, value = list of grades for that subject
 
     public Student(string studentId, string firstName, string lastName, string courseCode)
     {
@@ -21,7 +21,7 @@ class Student
     public string FullName => $"{FirstName} {LastName}";
 }
 
-class Program
+public class Program
 {
     static List<Student> students = new List<Student>();
     static HashSet<string> courseCodes = new HashSet<string>();
@@ -329,11 +329,20 @@ class Program
     static void ViewTopStudent()
     {
         var topStudent = students
+            // .Select() transforms each student into a new anonymous object (new { }) that holds two things:
+            //   Student = s         -> keeps a reference to the original student object
+            //   AverageGrade = ...  -> calculates and stores their overall average
+            //
+            // The average calculation has three steps:
+            //   s.Grades.Values        -> gets all the grade lists for that student e.g. [85,90,78], [72,80]
+            //   .SelectMany(g => g)    -> flattens those separate lists into one single list e.g. [85,90,78,72,80]
+            //                             without this you would have a list of lists which you cannot average directly
+            //   .Average()             -> calculates the average of that flattened list
             .Where(s => s.Grades.Count > 0)
             .Select(s => new
             {
                 Student = s,
-                AverageGrade = s.Grades.Values.SelectMany(g => g).Average()
+                AverageGrade = s.Grades.Values.SelectMany(g => g).Average()// calculates the average grade across all subjects for each student
             })
             .OrderByDescending(s => s.AverageGrade)
             .FirstOrDefault();
