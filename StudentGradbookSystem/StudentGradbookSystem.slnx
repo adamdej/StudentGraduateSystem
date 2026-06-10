@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../StudentGradbook.Tests/StudentGradbook.Tests.csproj" />
   <Project Path="StudentGradbookSystem.csproj" />
 </Solution>
